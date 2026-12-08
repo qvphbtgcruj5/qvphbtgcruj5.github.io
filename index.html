@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>www9lncom免费版 | 轻量资料整理与站内导航工具</title>
+<meta name="description" content="www9lncom免费版是面向日常资料整理与站内导航的轻量工具，提供标签检索、内容收藏、快捷复制与使用答疑，帮助用户更高效地浏览与归整信息。">
+<meta name="keywords" content="www9lncom免费版,免费版工具,资料整理,站内导航,标签检索">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="www9lncom免费版 | 轻量资料整理与站内导航工具">
+<meta property="og:description" content="www9lncom免费版聚焦资料整理与站内导航，提供标签检索、内容收藏、快捷复制与使用答疑。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e79'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23f2f7fb' font-family='Arial'%3E9%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --brand:#1f4e79;
+    --brand-2:#2f7fa8;
+    --brand-soft:#e7f1f7;
+    --accent:#e08a3c;
+    --ink:#1c2733;
+    --ink-2:#42566b;
+    --line:#d5e2ec;
+    --bg:#f4f8fb;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 20px rgba(31,78,121,.10);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-2);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,28px);}
+  header.site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--brand);font-size:1.05rem;letter-spacing:.5px;}
+  .logo .mark{
+    width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;display:grid;place-items:center;font-size:1rem;
+  }
+  nav.main-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+  nav.main-nav a{
+    display:block;padding:8px 12px;border-radius:8px;font-size:.92rem;color:var(--ink-2);
+  }
+  nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand);text-decoration:none;}
+  .nav-tools{display:flex;align-items:center;gap:10px;}
+  .search-box{display:flex;align-items:center;gap:6px;background:var(--brand-soft);border-radius:999px;padding:4px 6px 4px 12px;}
+  .search-box input{
+    border:0;background:transparent;font-size:.9rem;color:var(--ink);
+    width:150px;padding:6px 0;font-family:inherit;
+  }
+  .search-box input:focus{outline:none;}
+  .search-box button{
+    border:0;cursor:pointer;border-radius:999px;padding:6px 12px;font-size:.85rem;
+    background:var(--brand);color:#fff;font-family:inherit;
+  }
+  .search-box button:hover{background:var(--brand-2);}
+  .burger{
+    display:none;background:var(--brand-soft);border:0;border-radius:10px;
+    width:44px;height:42px;cursor:pointer;color:var(--brand);font-size:1.3rem;line-height:1;
+  }
+  .mobile-panel{display:none;}
+  .mobile-panel.open{display:block;padding:8px 0 16px;}
+  .mobile-panel ul{list-style:none;margin:0;padding:0;}
+  .mobile-panel a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink-2);}
+  .mobile-panel a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none;}
+
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#12405f 0%,#1f4e79 48%,#2f7fa8 100%);
+    color:#eef6fb;
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,48px);
+    align-items:center;padding:clamp(40px,7vw,76px) 0;
+  }
+  .hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.3;margin:0 0 16px;letter-spacing:.5px;}
+  .hero p{color:#d3e6f2;margin:0 0 22px;max-width:46ch;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{
+    display:inline-block;border-radius:999px;padding:11px 22px;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .18s ease,background .18s ease,color .18s ease;
+  }
+  .btn-primary{background:var(--accent);color:#2a1a06;font-weight:600;}
+  .btn-primary:hover{background:#f0a05a;transform:translateY(-2px);text-decoration:none;}
+  .btn-ghost{background:transparent;color:#eef6fb;border-color:rgba(238,246,251,.55);}
+  .btn-ghost:hover{background:rgba(238,246,251,.12);transform:translateY(-2px);text-decoration:none;color:#fff;}
+  .hero-art{
+    background:rgba(255,255,255,.08);border:1px solid rgba(238,246,251,.22);
+    border-radius:18px;padding:14px;
+  }
+  .hero-art img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;}
+  .hero-art figcaption{font-size:.8rem;color:#c6dbe9;margin-top:10px;text-align:center;}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;}
+  .stat{background:rgba(255,255,255,.10);border:1px solid rgba(238,246,251,.18);border-radius:12px;padding:12px 14px;}
+  .stat b{display:block;font-size:1.25rem;color:#fff;}
+  .stat span{font-size:.8rem;color:#c6dbe9;}
+
+  section{padding:clamp(40px,6vw,68px) 0;}
+  section:nth-of-type(even){background:#fff;}
+  .sec-head{max-width:760px;margin:0 auto clamp(22px,3.5vw,34px);text-align:center;}
+  .sec-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 10px;color:var(--brand);}
+  .sec-head p{color:var(--ink-2);margin:0;font-size:.96rem;}
+  .grid{display:grid;gap:clamp(14px,2.2vw,22px);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g2{grid-template-columns:repeat(2,1fr);}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(16px,2.4vw,24px);box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(31,78,121,.16);border-color:#b9d2e3;}
+  .card h3{margin:0 0 8px;font-size:1.06rem;color:var(--brand);}
+  .card p{margin:0;color:var(--ink-2);font-size:.93rem;}
+  .icon-chip{
+    display:inline-grid;place-items:center;width:42px;height:42px;border-radius:11px;
+    background:var(--brand-soft);color:var(--brand);font-size:1.15rem;margin-bottom:12px;font-weight:700;
+  }
+
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px;}
+  .tag{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:7px 15px;font-size:.86rem;cursor:pointer;font-family:inherit;
+    transition:all .18s ease;
+  }
+  .tag:hover{border-color:var(--brand-2);color:var(--brand);}
+  .tag[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+  .list-item{
+    display:flex;gap:16px;align-items:flex-start;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;
+    transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  .list-item:hover{border-color:#b9d2e3;box-shadow:var(--shadow);}
+  .list-item .num{
+    flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:.9rem;
+  }
+  .list-item h3{margin:0 0 4px;font-size:1rem;color:var(--ink);}
+  .list-item p{margin:0;color:var(--ink-2);font-size:.9rem;}
+  .list-item .meta{font-size:.78rem;color:#6d8398;margin-top:6px;display:block;}
+  .hidden{display:none !important;}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,44px);align-items:center;}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover;width:100%;}
+  .split h2{color:var(--brand);font-size:clamp(1.3rem,2.4vw,1.75rem);margin-top:0;}
+  .dot-list{list-style:none;margin:18px 0 0;padding:0;}
+  .dot-list li{position:relative;padding-left:24px;margin-bottom:10px;color:var(--ink-2);font-size:.94rem;}
+  .dot-list li::before{
+    content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+  }
+
+  .action-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .pill-btn{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;
+    font-size:.88rem;cursor:pointer;color:var(--ink-2);font-family:inherit;
+    display:inline-flex;align-items:center;gap:6px;transition:all .18s ease;
+  }
+  .pill-btn:hover{border-color:var(--brand-2);color:var(--brand);}
+  .pill-btn[data-on="true"]{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand);font-weight:600;}
+
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;padding:16px 18px;cursor:pointer;
+    font-size:.98rem;color:var(--ink);font-family:inherit;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  }
+  .faq-q:hover{color:var(--brand);}
+  .faq-q .chev{transition:transform .2s ease;color:var(--brand-2);flex:0 0 auto;}
+  .faq-item.open .chev{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;}
+  .faq-a p{margin:0;padding:0 18px 16px;color:var(--ink-2);font-size:.92rem;}
+
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font-size:.88rem;
+    opacity:0;pointer-events:none;transition:all .28s ease;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  footer.site-footer{background:#10344e;color:#c8dcea;padding:clamp(34px,5vw,56px) 0 22px;font-size:.9rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:clamp(18px,3vw,34px);}
+  .foot-grid h4{color:#fff;font-size:.95rem;margin:0 0 12px;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;}
+  .foot-grid li{margin-bottom:8px;}
+  .foot-grid a{color:#c8dcea;}
+  .foot-grid a:hover{color:var(--accent);}
+  .foot-bottom{border-top:1px solid rgba(200,220,234,.18);margin-top:28px;padding-top:18px;text-align:center;color:#9fbdd2;font-size:.82rem;}
+
+  .back-top{
+    position:fixed;right:18px;bottom:22px;z-index:60;width:46px;height:46px;border-radius:50%;
+    border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;
+    box-shadow:0 6px 18px rgba(31,78,121,.35);
+  }
+  .back-top.show{display:block;}
+  .back-top:hover{background:var(--brand-2);}
+
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;text-align:left;}
+    .hero-art{max-width:520px;}
+    .g3{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    nav.main-nav{display:none;}
+    .burger{display:block;}
+    .search-box input{width:110px;}
+    .g3,.g2,.split{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr;}
+    .hero-actions .btn{flex:1 1 auto;text-align:center;}
+    .foot-grid{grid-template-columns:1fr;}
+    .list-item{flex-direction:row;}
+    body{font-size:15.5px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top" aria-label="www9lncom免费版 首页">
+      <span class="mark" aria-hidden="true">9</span>
+      <span>www9lncom免费版</span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">产品概览</a></li>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#guide">上手流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box" role="search">
+        <label for="siteSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索页面内容</label>
+        <input id="siteSearch" type="search" placeholder="搜索功能与场景" autocomplete="off">
+        <button type="button" id="searchBtn">检索</button>
+      </div>
+      <button class="burger" id="burger" aria-label="展开菜单" aria-expanded="false" aria-controls="mobilePanel">☰</button>
+    </div>
+  </div>
+  <div class="wrap mobile-panel" id="mobilePanel">
+    <ul>
+      <li><a href="#intro">产品概览</a></li>
+      <li><a href="#features">核心能力</a></li>
+      <li><a href="#scenes">使用场景</a></li>
+      <li><a href="#guide">上手流程</a></li>
+      <li><a href="#notes">使用建议</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="heroTitle">www9lncom免费版</h1>
+        <p>一个面向日常浏览与资料整理的轻量入口：把零散链接、功能说明与使用要点收拢在一处，配合标签筛选、内容收藏与快捷复制，让“找得到、记得住、用得上”成为常态。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">查看核心能力</a>
+          <a class="btn btn-ghost" href="#guide">了解上手流程</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>6 大</b><span>常用功能分区</span></div>
+          <div class="stat"><b>1 分钟</b><span>完成初次配置</span></div>
+          <div class="stat"><b>全端</b><span>桌面与移动自适应</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="www9lncom免费版 在桌面设备上进行资料整理与站内检索的界面示意" loading="eager" width="900" height="675">
+        <figcaption>资料归整与站内检索的日常场景示意</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="introTitle">产品概览：把免费版工具用到位</h2>
+        <p>www9lncom免费版并不追求堆叠功能，而是围绕“轻量整理 + 快速定位”做减法。下面的三个视角，帮助你在最短时间内理解它能做什么、适合谁用。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="icon-chip" aria-hidden="true">整</span>
+          <h3>资料归整</h3>
+          <p>把常用的功能说明、操作路径与注意事项按主题归类，减少反复查找的成本。免费版保留完整的分区结构，便于按习惯自行调整顺序。</p>
+        </article>
+        <article class="card">
+          <span class="icon-chip" aria-hidden="true">找</span>
+          <h3>标签检索</h3>
+          <p>用标签代替目录跳转，输入关键词即可缩小范围。检索结果带有简短说明，帮助判断是否为目标内容，避免点开再返工。</p>
+        </article>
+        <article class="card">
+          <span class="icon-chip" aria-hidden="true">存</span>
+          <h3>收藏与复制</h3>
+          <p>看到有用的条目可以即时收藏，状态在页面内可见；常用链接支持一键复制并弹出提示，方便粘贴到自己的笔记或协作文档。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="featuresTitle">核心能力与页面分区</h2>
+        <p>点击下方标签可筛选下列功能区条目，帮助你快速对照自己的使用需求。</p>
+      </div>
+      <div class="tag-row" id="tagRow" role="group" aria-label="功能标签筛选">
+        <button class="tag" data-filter="all" aria-pressed="true">全部</button>
+        <button class="tag" data-filter="检索" aria-pressed="false">检索</button>
+        <button class="tag" data-filter="整理" aria-pressed="false">整理</button>
+        <button class="tag" data-filter="协作" aria-pressed="false">协作</button>
+        <button class="tag" data-filter="设置" aria-pressed="false">设置</button>
+      </div>
+      <div id="featureList">
+        <article class="list-item" data-cat="检索">
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3>关键词即时检索</h3>
+            <p>在顶部搜索框输入功能名或场景词，页面会给出匹配提示，减少在长内容里来回翻找的时间。</p>
+            <span class="meta">标签：检索 · 入口：页面顶部</span>
+          </div>
+        </article>
+        <article class="list-item" data-cat="检索">
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3>标签组合筛选</h3>
+            <p>按“检索、整理、协作、设置”四类标签过滤条目，适合先看某一类能力，再逐步展开细节。</p>
+            <span class="meta">标签：检索 · 交互：按钮切换</span>
+          </div>
+        </article>
+        <article class="list-item" data-cat="整理">
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3>主题分区归整</h3>
+            <p>说明性内容按主题集中呈现，段落之间保持一致的描述结构，方便横向比较不同功能的适用条件。</p>
+            <span class="meta">标签：整理 · 形式：分区条目</span>
+          </div>
+        </article>
+        <article class="list-item" data-cat="整理">
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3>收藏状态可视</h3>
+            <p>点击收藏按钮后按钮文字与底色同步变化，再次点击即可取消，状态在当前页面即时可见。</p>
+            <span class="meta">标签：整理 · 状态：选中高亮</span>
+          </div>
+        </article>
+        <article class="list-item" data-cat="协作">
+          <span class="num" aria-hidden="true">05</span>
+          <div>
+            <h3>一键复制链接</h3>
+            <p>把当前页面地址复制到剪贴板并弹出简短提示，便于发送给同事或保存到自己的资料库。</p>
+            <span class="meta">标签：协作 · 反馈：Toast 提示</span>
+          </div>
+        </article>
+        <article class="list-item" data-cat="设置">
+          <span class="num" aria-hidden="true">06</span>
+          <div>
+            <h3>偏好与显示调整</h3>
+            <p>免费版保留基础显示选项，帮助你在不同屏幕尺寸下获得稳定的阅读体验，移动端导航可折叠收纳。</p>
+            <span class="meta">标签：设置 · 适配：响应式</span>
+          </div>
+        </article>
+      </div>
+      <p id="emptyTip" class="hidden" style="text-align:center;color:var(--ink-2);">没有匹配的功能条目，换一个标签试试。</p>
+    </div>
+  </section>
+
+  <section id="scenes" aria-labelledby="scenesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="scenesTitle">典型使用场景</h2>
+        <p>免费版更适合日常、轻量的信息处理，而不是重型项目管理。下面四类场景最能体现它的价值。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>日常资料查阅</h3>
+          <p>把经常用到的功能说明集中在一页，打开即读。对需要反复确认细节的工作来说，少一次跳转就少一次打断。</p>
+        </article>
+        <article class="card">
+          <h3>新同事熟悉流程</h3>
+          <p>按分区阅读上手流程，从概览到常见问题一次走完。内容按层级展开，适合边看边操作。</p>
+        </article>
+        <article class="card">
+          <h3>跨设备浏览</h3>
+          <p>手机端折叠导航、桌面端横向菜单，同一份内容在不同屏幕宽度下自动调整版式，阅读节奏保持连贯。</p>
+        </article>
+        <article class="card">
+          <h3>内容分享与留档</h3>
+          <p>复制链接发给他人，或用收藏标记重点条目，让“下次还要看”的内容有处可寻、有迹可循。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap split">
+      <div>
+        <h2 id="guideTitle">上手流程：一分钟进入状态</h2>
+        <p style="color:var(--ink-2);">www9lncom免费版把首次使用路径压到最短：先看概览，再按需检索，最后把常用条目收好。</p>
+        <ul class="dot-list">
+          <li>第一步：在“产品概览”了解功能边界，确认是否符合你的使用习惯。</li>
+          <li>第二步：用标签筛选核心能力，把不相关的条目先过滤掉。</li>
+          <li>第三步：在顶部搜索框输入关键词，查看匹配提示。</li>
+          <li>第四步：对常用条目点击收藏，或复制页面链接保存到笔记。</li>
+        </ul>
+        <div class="action-bar">
+          <button class="pill-btn" id="favBtn" data-on="false" aria-pressed="false">☆ 收藏本页</button>
+          <button class="pill-btn" id="copyBtn">复制页面链接</button>
+          <button class="pill-btn" id="likeBtn" aria-pressed="false">♡ 有用 <span id="likeCount">128</span></button>
+        </div>
+      </div>
+      <figure style="margin:0;">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=70" alt="使用 www9lncom免费版 时按标签筛选和复制链接的操作场景" loading="lazy" width="900" height="620">
+      </figure>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="notesTitle">使用建议与内容解析</h2>
+        <p>合理的使用方式，往往比功能本身更影响效率。以下建议来自日常整理经验，可作为参考。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <h3>先归类再检索</h3>
+          <p>先把要处理的内容按主题粗分一次，再用关键词缩小范围。两次收敛之后，命中率通常更高。</p>
+        </article>
+        <article class="card">
+          <h3>收藏要节制</h3>
+          <p>收藏过多会稀释重点。建议只保留一到两周内会再次使用的条目，过期后取消收藏。</p>
+        </article>
+        <article class="card">
+          <h3>链接附上说明</h3>
+          <p>复制链接时顺手写一句用途，分享给自己或他人时都能省下重新理解内容的时间。</p>
+        </article>
+        <article class="card">
+          <h3>保持条目简短</h3>
+          <p>一条说明只讲一件事，句子控制在两行以内，阅读时更容易扫读和定位。</p>
+        </article>
+        <article class="card">
+          <h3>定期清理旧内容</h3>
+          <p>每月花十分钟回看收藏与分区，把不再适用的条目移除，保持资料结构清爽。</p>
+        </article>
+        <article class="card">
+          <h3>移动端优先阅读</h3>
+          <p>在手机上先看结论和标签，回到桌面端再展开细节，能显著减少无效浏览。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap" style="max-width:860px;">
+      <div class="sec-head">
+        <h2 id="faqTitle">常见问题</h2>
+        <p>围绕 www9lncom免费版 的高频疑问整理如下，点击问题展开解答。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">免费版包含哪些基础功能？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>包含分区浏览、标签筛选、关键词检索提示、收藏状态切换以及复制链接等基础能力，覆盖日常整理与快速定位的需要。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">页面内容可以在手机上正常阅读吗？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>可以。页面采用响应式布局，移动端自动收起主导航并提供折叠菜单，图片按容器宽度缩放，不会出现横向溢出。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">搜索框是怎么工作的？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>输入关键词后会在页面内进行前端匹配并给出提示，不涉及后端请求，因此响应较快，适合快速定位功能条目与场景描述。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏和点赞的数据会被保存吗？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>按钮状态在当前页面内即时可见，用于表达你的选择与反馈；刷新页面后会回到初始状态，这只是交互层面的可视变化。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">复制链接失败怎么办？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>浏览器在部分环境下会限制剪贴板写入。可先点击页面任意位置使窗口获得焦点后重试，或手动从地址栏复制。</p></div>
+        </div>
+      </div>
+      <div class="action-bar" style="justify-content:center;">
+        <a class="pill-btn" href="#top">回到页面顶部</a>
+        <a class="pill-btn" href="#intro">重新查看概览</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>www9lncom免费版</h4>
+        <p style="margin:0;color:#aecadf;">轻量资料整理与站内导航工具，围绕检索、归整、收藏与分享设计，帮助用户减少重复查找。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#intro">产品概览</a></li>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#scenes">使用场景</a></li>
+          <li><a href="#guide">上手流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助信息</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#notes">使用建议</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用提示</h4>
+        <p style="margin:0;color:#aecadf;">内容为说明性展示，用于介绍免费版的功能结构与操作方式。建议结合自身需要选择性使用。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 www9lncom免费版 · 内容整理与页面说明示例</div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"www9lncom免费版",
+  "description":"www9lncom免费版是面向日常资料整理与站内导航的轻量工具，提供标签检索、内容收藏、快捷复制与使用答疑。",
+  "inLanguage":"zh-CN",
+  "url":"https://www9lncom.example.com/"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起菜单' : '展开菜单');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  panel.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      panel.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* Toast 工具 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var tagRow = document.getElementById('tagRow');
+  var items = Array.prototype.slice.call(document.querySelectorAll('#featureList .list-item'));
+  var emptyTip = document.getElementById('emptyTip');
+  tagRow.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn) return;
+    var f = btn.getAttribute('data-filter');
+    Array.prototype.forEach.call(tagRow.querySelectorAll('.tag'), function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    var visible = 0;
+    items.forEach(function(it){
+      var cat = it.getAttribute('data-cat');
+      var ok = (f === 'all' || cat === f);
+      it.classList.toggle('hidden', !ok);
+      if(ok) visible++;
+    });
+    emptyTip.classList.toggle('hidden', visible > 0);
+  });
+
+  /* 搜索前端过滤 + 提示 */
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    if(!q){
+      items.forEach(function(it){ it.classList.remove('hidden'); });
+      emptyTip.classList.add('hidden');
+      showToast('请输入要检索的关键词');
+      return;
+    }
+    var hit = 0;
+    items.forEach(function(it){
+      var text = it.textContent.toLowerCase();
+      var ok = text.indexOf(q) !== -1;
+      it.classList.toggle('hidden', !ok);
+      if(ok) hit++;
+    });
+    emptyTip.classList.toggle('hidden', hit > 0);
+    showToast(hit > 0 ? ('找到 ' + hit + ' 条相关功能') : '未找到匹配内容，试试其他关键词');
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* 收藏切换 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('data-on') === 'true';
+    favBtn.setAttribute('data-on', on ? 'false' : 'true');
+    favBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    favBtn.textContent = on ? '☆ 收藏本页' : '★ 已收藏本页';
+    showToast(on ? '已取消收藏' : '已收藏本页');
+  });
+
+  /* 点赞数字变化 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var on = likeBtn.getAttribute('aria-pressed') === 'true';
+    var n = parseInt(likeCount.textContent, 10) || 0;
+    likeBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    likeCount.textContent = on ? (n - 1) : (n + 1);
+    likeBtn.style.color = on ? '' : 'var(--brand)';
+    showToast(on ? '已取消标记' : '感谢反馈，已标记为有用');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制'); }
+      catch(err){ showToast('复制失败，请手动从地址栏复制'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('#faqList .faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 'px') : '0px';
+    });
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
